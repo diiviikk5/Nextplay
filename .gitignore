@@ -32,3 +32,7 @@ dist-ssr
 
 # data cache
 data/cache/
+
+# Cloudflare staging (cf/pack.mjs output) and wrangler state
+cfdist
+.wrangler

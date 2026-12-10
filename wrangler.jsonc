@@ -1,0 +1,20 @@
+{
+  // Nextplay on Cloudflare. Build: npm run build && node cf/pack.mjs (dist/ -> cfdist/), then wrangler deploy.
+  "name": "nextplay",
+  "account_id": "4a7034b024bd412a17d4ce54abf9f52e",
+  "main": "cf/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./cfdist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "nextplaygame.me", "custom_domain": true },
+    { "pattern": "www.nextplaygame.me", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}
